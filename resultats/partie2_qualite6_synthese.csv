@@ -1,0 +1,4 @@
+instance,cible,politique,T,succes,tentatives,taux,ic95_bas,ic95_haut,taux_exact
+qualite_6,25,uniforme,,755,900,0.838889,0.813438,0.861459,0.833333
+qualite_6,25,glouton_valeur,0.0,0,900,0.0,0.0,0.00425,0.0
+qualite_6,25,glouton_densite,0.0,900,900,1.0,0.99575,1.0,1.0

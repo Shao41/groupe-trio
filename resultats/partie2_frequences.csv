@@ -1,0 +1,4 @@
+objet,tirages,probabilite_attendue,frequence_observee,ecart_absolu
+A,200000,0.534989,0.533445,0.001544
+B,200000,0.232505,0.23458,0.002075
+C,200000,0.232505,0.231975,0.00053

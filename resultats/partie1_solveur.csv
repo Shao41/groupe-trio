@@ -1,0 +1,7 @@
+instance,cible,graine,budget,reponse,tentatives_utilisees,temoin,poids,valeur
+cours_3,10,101,1000,OUI,1,B C,6,10
+cours_3,10,202,1000,OUI,1,C B,6,10
+cours_3,10,303,1000,OUI,2,C B,6,10
+impossible_3,11,101,1000,INCONNU,1000,,,
+impossible_3,11,202,1000,INCONNU,1000,,,
+impossible_3,11,303,1000,INCONNU,1000,,,
