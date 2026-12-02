@@ -1,18 +1,18 @@
 # Sac à dos 0–1 — compte rendu
 
-**Groupe :** … (3 étudiants) · **Mention et niveau :** … (M1)
+**Groupe :** Trio (3 étudiants) · **Mention et niveau :** ISAIA et ESIIA (M1)
 
 | Membre (NOM, prénom) | Compte GitHub |
 |---|---|
-| … | @… |
-| … | @… |
-| … | @… |
+| RAKOTOARIVELO Jean Norrishe Shaomi | @Shao41 |
+| RAJONSON Tantely Arisata | @JadeGreyy |
+| RAZAFINDRAMARO Johary Fifaliana | @joharyjf |
 
 | | |
 |---|---|
-| **Dépôt** | https://github.com/… |
-| **Adresse renseignée dans le [formulaire de rendu](https://docs.google.com/forms/d/e/1FAIpQLSfdw0EA7a1sWar1eDTjVG7BGPA1To9a1hycb2p0MtQXJVK3vQ/viewform)** | Oui / Non |
-| **Date du dernier commit** | … |
+| **Dépôt** | https://github.com/Shao41/groupe-trio |
+| **Adresse renseignée dans le [formulaire de rendu](https://docs.google.com/forms/d/e/1FAIpQLSfdw0EA7a1sWar1eDTjVG7BGPA1To9a1hycb2p0MtQXJVK3vQ/viewform)** | Oui |
+| **Date du dernier commit** | 02/12/2026 |
 
 Sujet : [github.com/AndryRAB/hackathon-sac-a-dos](https://github.com/AndryRAB/hackathon-sac-a-dos) · ISPM — [www.ispm-edu.com](https://www.ispm-edu.com)
 
@@ -35,7 +35,10 @@ Commandes pour relancer chaque expérience, depuis la racine du dépôt :
 
 ```
 pip install -r requirements.txt                 # matplotlib
-python tests/test_knapsack.py                   # 20 tests unitaires
+python tests/test_knapsack.py                   # 20 tests unitaires (solveur complet)
+python tests/test_partie1.py                    # 4 tests supplémentaires (partie 1)
+python tests/test_partie2.py                    # 6 tests supplémentaires (partie 2)
+python tests/test_partie3.py                    # 6 tests supplémentaires (partie 3)
 python src/experiences.py partie1               # Q1, premier contrôle, solveur à budget
 python src/experiences.py partie2               # Q5, tirage pondéré, qualite_6
 python src/experiences.py partie3               # compromis_10, CSV, courbe
@@ -49,7 +52,8 @@ Organisation du dépôt (un mot par fichier ou dossier) :
 src/knapsack.py       solveur : valider, qualites, choisir (uniforme/glouton/softmax), tentative, solveur_budget
 src/exact.py          probabilité EXACTE de succès (énumération de l'arbre) : référence théorique
 src/experiences.py    protocole de mesure, écriture des CSV, courbe
-tests/                tests unitaires
+tests/                tests unitaires (test_knapsack.py + un fichier de tests par partie)
+notes/                calculs et explications de chaque partie (déclarés rédigés avec Claude)
 instances/            les 10 instances JSON du sujet (inchangées)
 resultats/            CSV bruts + synthèses + courbe_temperature.png
 README.md             ce compte rendu
@@ -291,37 +295,46 @@ Cochez une case :
 
 | Membre | Outil (nom, version ou modèle) | Usage (comprendre, concevoir, coder, déboguer, rédiger, traduire…) | Parties concernées (fichiers, fonctions, questions) |
 |---|---|---|---|
-| … (à compléter) | Claude (Anthropic), assistant conversationnel (Claude Sonnet 5.5 sur claude.ai) | Explication de l'énoncé ; conception de l'architecture ; écriture du code (`src/`, `tests/`) ; exécution des expériences ; génération des CSV et de la courbe ; rédaction de ce README à partir des CSV | Parties 1, 2, 3 et approfondissement ; toutes les questions |
+| Shao41, JadeGreyy, joharyjf | Claude (Anthropic), assistant conversationnel (Claude Sonnet 5.5 sur claude.ai) | Explication de l'énoncé ; conception de l'architecture ; écriture du code (`src/`, `tests/`) ; exécution des expériences ; génération des CSV et de la courbe ; rédaction du README ; rédaction des fichiers `notes/` et des tests de chaque partie | Parties 1, 2 et 3 et approfondissement ; presques toutes les questions |
 
 ### Principales invites (prompts)
 
 Copiez les invites les plus importantes, telles qu'elles ont été écrites, en indiquant le membre concerné. Ajoutez le lien de partage de la conversation si l'outil le permet.
 
-1. (membre : …) Demande initiale, en français : faire le projet complet « en expert », en Python, à trois personnes, après avoir étudié l'énoncé HTML joint ; poser des questions avant ; expliquer clairement l'énoncé.
-2. (membre : …) Réponses aux questions de cadrage : livrable = projet complet (code + README + courbe) ; instances JSON fournies ; langage le plus simple demandé (réponse retenue : Python, bibliothèque standard + matplotlib). Envoi du modèle `RENDU_README.md`, du README du sujet et des 10 instances.
-3. (à compléter par le groupe : lien de partage de la conversation, et toute autre invite utilisée)
+1. (Shao41) Demande initiale, en français : Donnez les solutions pour ce projet « en tant qu'expert dans ce domaine », en Python, à trois personnes, après avoir étudié l'énoncé HTML joint ; poser des questions avant ; expliquer clairement l'énoncé.
+2. (Shao41) Réponses aux questions de cadrage : livrable = projet (code + README + courbe) ; instances JSON fournies ; bibliothèque standard + matplotlib). Envoi du modèle `RENDU_README.md` et du README du sujet.
+3. (JadeGreyy) « Je travaille sur la partie 2 de ce projet, donnez la solution de la partie 2. »
+4. (joharyjf) « J'ai déjà cloné le projet, je travaille sur la partie 3 du projet, alors maintenant donnez la solution pour que je puisse avancer » (partie 3).
 
 ### Ce que nous avons fait des réponses
 
 | Partie | Repris tel quel | Modifié (comment, pourquoi) | Rejeté (pourquoi) |
 |---|---|---|---|
-| … (à compléter par le groupe après relecture) | … | … | … |
+| Code (`src/`, `tests/test_knapsack.py`) | Repris tel quel : écrit par Claude | Aucune modification | Aucun |
+| Notes et tests de la partie 1 | Repris tels quels (rédigés par Claude) | Premier commit « mes calculs à la main » : fichier créé avec le modèle vide par erreur, puis remplacé par le fichier complet rédigé avec Claude. Le message de ce commit ne reflète donc pas l'origine du contenu. | Aucun |
+| Notes et tests de la partie 2 | Repris tels quels (rédigés par Claude) | Aucune | Aucun |
+| Notes et tests de la partie 3 | Repris tels quels (rédigés par Claude) | Aucune | Aucun |
+| README | Rédigé par Claude à partir des CSV | En-tête, section 0 et sections 7 à 9 complétées par le groupe | Aucun |
 
 ### Comment nous avons vérifié
 
-À compléter par le groupe en s'appuyant sur ce qui a effectivement été fait. Vérifications déjà faites par l'IA et à refaire/relire par vous : 20 tests unitaires (`python tests/test_knapsack.py`) ; calculs à la main de la partie 1 et de la question 5 recoupés avec le programme ; fréquences du tirage pondéré comparées aux probabilités attendues ; taux mesurés comparés aux **probabilités exactes** obtenues par énumération (`src/exact.py`) ; optima des 9 instances autres que `impossible_3` (mêmes objets que `cours_3`) recalculés par programmation dynamique indépendante. Limite repérée : le calcul de la probabilité exacte réutilise la fonction `probabilites` du solveur (elle n'est donc pas indépendante de celle-ci pour la partie « probabilités »), c'est pourquoi la question 5 a été recalculée séparément à la main dans un test.
+Chaque membre a lancé les tests de sa partie sur son ordinateur (`python tests/...`) : résultat `OK`. [Jade : à confirmer.] Le leader a vérifié sur GitHub que les trois Pull Requests sont fusionnées sans conflit (12 commits, 3 contributeurs). Vérifications faites par Claude : 20 tests unitaires ; calculs de la partie 1 et de la question 5 recoupés avec le programme ; fréquences du tirage pondéré comparées aux probabilités attendues ; taux mesurés comparés aux probabilités exactes obtenues par énumération (`src/exact.py`) ; optima des instances recalculés par programmation dynamique.
+
+Erreurs ou limites repérées dans les réponses de Claude : (1) une commande Git fausse, `git reset --soft HEAD~2`, alors que le dépôt n'avait que 2 commits (il fallait `HEAD~1`) ; (2) un long bloc PowerShell qui a fait planter le terminal ; Claude a ensuite fourni les fichiers à copier par l'Explorateur ; (3) une erreur de comptage des fichiers de tests (« 5 » annoncés au lieu de 4). Limite du calcul de la probabilité exacte : il réutilise la fonction `probabilites` du solveur, donc il n'est pas indépendant de celle-ci pour cette partie.
 
 ---
 
 ## 8. Répartition du travail
 
-Proposition de répartition à ajuster selon ce que chacun a **réellement** codé et commité (l'historique des commits fait foi) :
+Répartition réelle, d'après l'historique des commits :
 
 | Membre | Contributions principales (parties, fichiers, fonctions) |
 |---|---|
-| … (Membre 1) | Partie 1 : `valider`, `diagnostiquer`, `tentative`, `solveur_budget` ; question 1, premier contrôle ; tests de validation |
-| … (Membre 2) | Partie 2 : `qualites`, `normaliser_minmax`, `probabilites`, `choisir` ; question 5, vérification des fréquences, `qualite_6` |
-| … (Membre 3) | Partie 3 et rendu : `experiences.py`, CSV, courbe, `exact.py`, README, approfondissement |
+| Shao41 | Création du dépôt, branche `shao/partie1` : `notes/partie1_calculs_cours_3.md` et `tests/test_partie1_exemple.py` ; fusion des trois Pull Requests ; finalisation du README |
+| JadeGreyy | Branche `jade/partie2` : `notes/partie2_calculs_question5_qualite6.md` et `tests/test_partie2_exemple.py` |
+| [Johary] | Branche `johary/partie3` : `notes/partie3_explication_compromis_10.md` et `tests/test_partie3.py` |
+
+Le code du solveur (`src/`) et les expériences ont été produits avec Claude (voir section 7).
 
 ---
 
@@ -329,7 +342,7 @@ Proposition de répartition à ajuster selon ce que chacun a **réellement** cod
 
 Personnes consultées hors du groupe, sites, documentation, livres :
 
-Énoncé et dépôt du sujet (ISPM, RABOANARY H. A.) ; documentation Python (`random`, `csv`, `unittest`) et matplotlib. … (à compléter)
+Énoncé et dépôt du sujet (ISPM, RABOANARY H. A.) ; documentation Python (`random`, `csv`, `unittest`) et matplotlib. Aucune personne extérieure au groupe. Site de GitHub pour le travail en groupe.
 
 ---
 
@@ -337,6 +350,6 @@ Nous certifions que ce compte rendu décrit fidèlement le travail du groupe, qu
 
 | Membre | Date |
 |---|---|
-| … | … |
-| … | … |
-| … | … |
+| RAKOTOARIVELO Jean Norrishe Shaomi (Shao41) | 02/12/2026 |
+| RAJONSON Tantely Arisata (JadeGreyy) | 02/12/2026 |
+| RAZAFINDRAMARO Johary Fifaliana (joharyjf) | 02/12/2026 |
